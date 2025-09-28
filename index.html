@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Shiksha</title>
+    <link rel="stylesheet" href="styles.css">
+ 
+<style>
+  #translateButtons, #languageControls {
+    margin-top: 10px;
+  }
+
+  button {
+    margin-right: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+
+  select {
+    padding: 10px;
+  }
+</style>
+  
+</head>
+<body>
+    <div id="google_translate_element"></div>
+    
+
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+      {
+        pageLanguage: 'en',
+        includedLanguages: 'en,kn,hi', // Added Hindi ('hi') along with Kannada ('kn') and English ('en')
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      },
+      'google_translate_element'
+    );
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!-- Buttons for Direct Translation -->
+<!-- <button onclick="translateToKannada()">Translate to Kannada</button>
+<button onclick="translateToHindi()">Translate to Hindi</button> -->
+
+<script>
+  // Translate to Kannada
+  function translateToKannada() {
+    triggerLanguageChange('Kannada');
+  }
+
+  // Translate to Hindi
+  function translateToHindi() {
+    triggerLanguageChange('Hindi');
+  }
+
+  // Common function to trigger language change
+  function triggerLanguageChange(languageName) {
+    // Locate the iframe for Google Translate
+    var iframe = document.querySelector('iframe.goog-te-banner-frame');
+    if (iframe) {
+      var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+      // Find the language option based on its text content
+      var languageOption = Array.from(
+        iframeDoc.querySelectorAll('.goog-te-menu2-item span.text')
+      ).find((span) => span.textContent.trim() === languageName);
+
+      // Simulate a click on the language option
+      if (languageOption) {
+        languageOption.click();
+      } else {
+        console.error(Language option "${languageName}" not found.);
+      }
+    } else {
+      console.error('Google Translate iframe not loaded yet.');
+    }
+  }
+  
+</script>
+<button id="toggleScreenReader">Enable Screen Reader</button>
+
+
+    <script>
+        let isScreenReaderEnabled = false;
+
+        function enableScreenReader() {
+            document.addEventListener('mouseover', function (event) {
+                if (isScreenReaderEnabled) {
+                    const text = event.target.innerText.trim();
+                    if (text) {
+                        readAloud(text);
+                    }
+                }
+            });
+
+            document.addEventListener('mouseout', function () {
+                if (isScreenReaderEnabled) {
+                    window.speechSynthesis.cancel();
+                }
+            });
+        }
+
+        function readAloud(text) {
+            const speech = new SpeechSynthesisUtterance(text);
+            window.speechSynthesis.speak(speech);
+        }
+
+        document.getElementById('toggleScreenReader').addEventListener('click', function () {
+            isScreenReaderEnabled = !isScreenReaderEnabled;
+
+            if (isScreenReaderEnabled) {
+                this.textContent = 'Disable Screen Reader';
+            } else {
+                this.textContent = 'Enable Screen Reader';
+                window.speechSynthesis.cancel();
+            }
+        });
+
+        enableScreenReader();
+    </script>
+    
+    <div class="navbar">
+        <div class="logo">E-Shiksha</div>
+        <div class="nav-links">
+            
+            <a href="#">Products</a>
+            <a href="#">Services</a>
+            <a href="#">About</a>
+            <a href="#" class="contact-button">Contact us</a>
+            <a href="donate.html" class="donate-button">Donate</a>
+            
+
+            <!-- Screen Reader Toggle Button -->
+    <!-- <button id="toggleScreenReader" onclick="toggleScreenReader()">Enable Screen Reader</button> -->
+   
+        </div>
+    </div>
+
+
+    <div class="hero-section">
+        <h1>Empowering Abilities, Transforming Lives</h1>
+        <p>E-Shiksha connects individuals, especially those with disabilities, to NGOs offering skill-building classes. Enhance your self-esteem and independence with courses in personal grooming, financial management, and employability skills. Discover in-person and virtual classes to boost your productivity and self-reliance.</p>
+        <a href="#" class="get-started-button">Get started</a>
+    </div>
+
+    <div class="why-we-stand-out">
+        <h2>Why we stand out</h2>
+        <div class="features">
+            <div class="feature">
+                <img src="https://thumbs.dreamstime.com/b/t-shirt-design-empower-education-generative-ai-t-shirt-design-empower-education-340140235.jpg" alt="Empowerment Through Skill Development">
+                <h3>Empowerment Through Skill Development</h3>
+                <p>E-Shiksha connects individuals, particularly those with disabilities, to NGOs offering essential skill-building programs. By learning personal grooming, financial management, and employability skills, users experience a significant boost in self-esteem and independence.</p>
+            </div>
+            <div class="feature">
+                <img src="https://logocreator.io/wp-content/uploads/2024/01/innovation-logo-ideas-1.png" alt="Comprehensive Learning Opportunities">
+                <h3>Comprehensive Learning Opportunities</h3>
+                <p>Our platform provides information on various in-person and virtual classes, ensuring users have access to a wide range of skills training. From household management to occupational guidance, E-Shiksha offers resources to enhance personal and professional growth.</p>
+            </div>
+            <div class="feature">
+                <img src="https://thesaurus.plus/img/synonyms/124/convenience.png" alt="Convenience and Accessibility">
+                <h3>Convenience and Accessibility</h3>
+                <p>E-Shiksha offers a user-friendly interface that details class schedules and locations, as well as provides virtual learning options. This ensures that everyone, regardless of physical limitations, can access valuable educational resources to improve their quality of life.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-section">
+        <h2>Products</h2>
+        <p>Check out our product offerings</p>
+        <div class="product-item">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/skill-development-illustration-download-in-svg-png-gif-file-formats--career-raising-level-professional-various-theme-set-017-pack-business-illustrations-6382467.png?f=webp" alt="Skill Development Kit">
+            <div class="product-details">
+                <h3>Skill Development Kit</h3>
+                <p>Our Skill Development Kit is designed to empower individuals by providing essential tools and materials needed for various skill-building activities. This comprehensive kit includes items for personal grooming, hygiene, and basic household management. It also contains educational materials for financial literacy and personal-social skills enhancement. Each kit is curated to support self-esteem and independence, making it an invaluable resource for those looking to develop a wide array of practical skills. Specially crafted for individuals with disabilities, it ensures ease of use and accessibility. By investing in this kit, you're not only gaining tools but also opening up pathways to self-reliance and confidence.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="interactive-learning-tablet">
+        <h2>Interactive Learning Tablet</h2>
+        <div class="tablet-content">
+            <div class="tablet-description">
+                <p>The Interactive Learning Tablet is your gateway to a world of knowledge and skill acquisition. Preloaded with educational content, virtual classes, and instructional videos, this tablet is tailored to meet the learning needs of individuals, especially those with disabilities. It offers easy navigation and accessibility features to ensure a seamless learning experience. With a focus on occupational guidance and employability skills, this device serves as a personal tutor, available anytime and anywhere. Its durable design and long-lasting battery life make it perfect for continuous learning. The tablet is an investment in your future, providing the tools necessary to enhance productivity and self-dependence.</p>
+            </div>
+            <div class="tablet-image">
+                <img src="https://img.freepik.com/free-photo/examining-annual-report_1098-21565.jpg" alt="Interactive Learning Tablet">
+            </div>
+        </div>
+    </div>
+
+    <div class="virtual-reality-skill-trainer">
+        <h2>Virtual Reality Skill Trainer</h2>
+        <div class="vr-content">
+            <div class="vr-image">
+                <img src="https://actiondna.in/wp-content/uploads/2024/01/Certified-Soft-Skills-Trainer_11zon.png" alt="Virtual Reality Skill Trainer">
+            </div>
+            <div class="vr-description">
+                <p>Experience immersive learning with the Virtual Reality Skill Trainer, designed to simulate real-world scenarios for effective skill acquisition. This cutting-edge product offers a hands-on approach to learning personal-social skills, occupational guidance, and more in a controlled, virtual environment. Perfect for individuals with disabilities, it provides a safe space to practice and refine skills without the pressure of real-world consequences. The VR Skill Trainer is equipped with a variety of modules, allowing users to explore different skill sets at their own pace. Its interactive nature boosts engagement and retention, making learning both fun and effective. Step into a new dimension of education with this innovative tool.</p>
+            </div>
+        </div>
+    
+<section class="training-showcase">
+  <h1>Showcasing Our Training</h1>
+  <p>Explore the impactful training sessions and workshops we have conducted, showcasing our commitment to quality education.</p>
+  <div class="workshop">
+    <div class="workshop-content">
+      <h2>Knitting Workshop</h2>
+      <p>A hands-on workshop where participants learned the basics of knitting, creating their own scarves and hats.</p>
+      <ul>
+        <li><strong>Client:</strong> Local Community Center</li>
+        <li><strong>Date:</strong> May 2023</li>
+        <li><strong>Skills Learned:</strong> Knitting Basics</li>
+      </ul>
+      <a href="#">Learn More</a>
+    </div>
+    <div class="workshop-image">
+      <img src="https://www.shutterstock.com/image-photo/indian-woman-knits-crochet-lady-260nw-2452459391.jpg" alt="Knitting Workshop">
+    </div>
+  </div>
+
+  <div class="workshop">
+    <div class="workshop-content">
+      <h2>Soft Skills Training</h2>
+      <p>An online course designed to enhance communication, teamwork, and problem-solving skills among participants.</p>
+      <ul>
+        <li><strong>Client:</strong> Corporate Client</li>
+        <li><strong>Date:</strong> July 2023</li>
+        <li><strong>Skills Learned:</strong> Communication, Teamwork</li>
+      </ul>
+      <a href="#">Discover More</a>
+    </div>
+    <div class="workshop-image">
+      <img src="https://www.priyawarrickfinishingschool.com/wp-content/uploads/2023/01/Soft-Skills-Training.jpg" alt="Soft Skills Training">
+    </div>
+  </div>
+
+  <div class="workshop">
+    <div class="workshop-content">
+      <h2>Cooking Class</h2>
+      <p>An interactive cooking class where participants learned to prepare traditional Indian dishes.</p>
+      <ul>
+        <li><strong>Client:</strong> Community Kitchen</li>
+        <li><strong>Date:</strong> July 2023</li>
+        <li><strong>Skills Learned:</strong>Cooking Techniques</li>
+      </ul>
+      <a href="#">Discover More</a>
+    </div>
+    <div class="workshop-image">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTATZanckTXRhKnFkkEH0lP7a49NUIJZaFHIQ&s" alt="Cooking Class">
+    </div>
+  </div>
+
+  <div class="workshop">
+    <div class="workshop-content">
+      <h2>Painting</h2>
+      <p>An inspiring painting workshop where participants explored techniques to create stunning landscapes and abstract art.</p>
+      <ul>
+        <li><strong>Client:</strong> Community Painters</li>
+        <li><strong>Date:</strong> July 2023</li>
+        <li><strong>Skills Learned:</strong>Learn about tools, techniques and composition</li>
+      </ul>
+      <a href="#">Discover More</a>
+    </div>
+    <div class="workshop-image">
+      <img src="https://www.corporateworkshop.in/art-and-craft-workshop-n-activities/art-and-craft-workshop-n-activities-for-corporate/art-and-craft-activities-for-corporate-companies/warli-painting-workshop-for-corporate-employees-delhi-india.jpg" alt="Painting Class">
+    </div>
+  </div>
+  <div class="workshop">
+    <div class="workshop-content">
+      <h2>Music</h2>
+      <p>An engaging music session where participants learned to play traditional instruments and compose their own melodies.</p>
+      <ul>
+        <li><strong>Client:</strong> Community Musicians</li>
+        <li><strong>Date:</strong> July 2023</li>
+        <li><strong>Skills Learned:</strong>Rhythms</li>
+      </ul>
+      <a href="#">Discover More</a>
+    </div>
+    <div class="workshop-image">
+      <img src="https://images.squarespace-cdn.com/content/v1/5b6fe15ad274cba1f03cfbf3/1586593736104-DDQXSXECAQ1XMVQ94PEF/home-banner-shikha-ganguly.png?format=2500w" alt="Music Class">
+    </div>
+  </div>
+
+</section>
+
+    
+    <div class="services-section">
+        <h2>Services</h2>
+        <p>Check out our service offerings</p>
+        <div class="services-container">
+            <div class="service-item">
+                <img src="https://www.khabarindia.in/wp-content/uploads/2018/09/skill12.jpg" alt="Skill Development Workshops">
+                <h3>Skill Development Workshops</h3>
+                <p>Learn essential skills to empower yourself and enhance your personal and professional growth.</p>
+            </div>
+            <div class="service-item">
+                <img src="https://media.istockphoto.com/id/1222000314/photo/concept-of-homeschooling-or-e-learning-young-girl-busy-in-writing-by-looking-into-laptop.jpg?s=612x612&w=0&k=20&c=q2vHGrD3FG7epkcfoNaQpX-Q5kQj4u_Z0vT4utISwLA=" alt="Virtual Learning and Video Resources">
+                <h3>Virtual Learning and Video Resources</h3>
+                <p>Access online courses and resources to build your knowledge and capabilities at your own pace.</p>
+            </div>
+            <div class="service-item">
+                <img src="https://thumbs.dreamstime.com/b/minimalist-ngo-logo-design-featuring-people-tree-globe-clean-promoting-social-justice-321640919.jpg" alt="NGO Partnership and Class">
+                <h3>NGO Partnership and Class</h3>
+                <p>Collaborate with NGOs for skill-building programs tailored to diverse needs.</p>
+            </div>
+        </div>
+    </div>
+    <div class="donate-section">
+        <h2>Donate Now</h2>
+        <p>Follow these simple steps to make a meaningful contribution and help those in need. Your support matters!</p>
+        <div class="step">
+            <h3>Step 1: Choose Your Method</h3>
+            <p>Select how you would like to donate, whether online, via bank transfer, or in person.</p>
+        </div>
+        <div class="step">
+            <h3>Step 2: Fill Out the Form</h3>
+            <p>Complete the donation form with your details and the amount you wish to contribute.</p>
+        </div>
+        <div class="step">
+            <h3>Step 3: Confirm Your Donation</h3>
+            <p>Review your information and confirm your donation to complete the process.</p>
+        </div>
+        <h3 class="make-difference">Make a Difference</h3>
+        <p class="difference-text">Join us in supporting individuals with physical challenges.</p>
+    </div>
+    <div class="donate-items-section">
+        <h2>Donate Items</h2>
+        <p>Explore our collection of essential items that can make a difference.</p>
+        <div class="item-cards">
+            <div class="item-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOnIgVahJdVb1KzDqnTIvtOB-KFn6z62heLQ&s" alt="Clothing">
+                <div class="item-description">
+                    <p>Clothing items as a simple way to give back. - This text can be adjusted.</p>
+                </div>
+            </div>
+            <div class="item-card">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/000/448/757/small/pf57_yxn8_170612.jpg" alt="Medical Equipment">
+                <div class="item-description">
+                    <p>Assistive devices for those in need to enhance mobility.</p>
+                </div>
+            </div>
+            <div class="item-card">
+                <img src="https://t4.ftcdn.net/jpg/03/24/42/21/360_F_324422176_Lgn7NTeFyNaUKIDu0Ppls1u8zb8wsKS4.jpg" alt="Toys">
+                <div class="item-description">
+                    <p>Colorful toys to bring joy to children everywhere.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="intro">
+        <h2>Upcoming Charity Events</h2>
+        <p>Join us to support our cause and make a difference.</p>
+    </section>
+    <section class="events">
+        <div class="event-item">
+            <img src="https://thumbs.dreamstime.com/b/digital-transformation-bringing-future-to-life-smart-technology-digital-transformation-bringing-future-to-life-329893514.jpg" alt="Success Stories">
+            <h3>Success Stories: Transforming Lives Through Donations</h3>
+            <p>Read inspiring stories of individuals whose lives have been transformed by your generosity.</p>
+            <a href="#">Read More »</a>
+        </div>
+        <div class="event-item">
+            <img src="https://media.istockphoto.com/id/458471569/photo/liver-life-walk.jpg?s=612x612&w=0&k=20&c=ZAAMnIfmmnR9DTKQnZbo0HD-87fV3_DpQlVUbdMATEk= " alt="Upcoming Events">
+            <h3>Upcoming Charity Events You Won’t Want to Miss</h3>
+            <p>Join us for our exciting upcoming events and help us make a difference in the community.</p>
+            <a href="#">Read More »</a>
+        </div>
+        <div class="event-item">
+            <img src="https://play-lh.googleusercontent.com/8_XVzR-4DPiBZJsPQMzAIT-HyMcRr5ODwMxZ0H9taw6555vJA3aJCM8eyYF2a_Xfh8b5" alt="Get Involved">
+            <h3>How to Get Involved with eshiksha</h3>
+            <p>Learn about the different ways you can contribute to our mission and make a difference.</p>
+            <a href="#">Read More »</a>
+        </div>
+        <div class="event-item">
+            <img src="https://m.economictimes.com/thumb/msid-63293846,width-1200,height-900,resizemode-4,imgsize-49958/donation-charity.jpg" alt="Impact of Donations">
+            <h3>The Impact of Your Donations</h3>
+            <p>Discover how your contributions can change lives and empower individuals with physical challenges.</p>
+            <a href="#">Read More »</a>
+        </div>
+    </section>
+
+    <div class="about-section">
+        <h2>About</h2>
+        <p>Get to know us</p>
+        <div class="about-content">
+            <img src="https://www.shutterstock.com/image-photo/young-asian-female-software-developer-600nw-2287185507.jpg" alt="Our Company">
+            <div class="about-text">
+                <h3>Our Group</h3>
+                <p>E-Shiksha is committed to empowering individuals, especially those with disabilities, by connecting them with NGOs that provide essential skill training. Our platform facilitates a transformative journey towards enhanced self-esteem, self-reliance, and productivity. Participants have the opportunity to learn diverse skills, including personal grooming, hygiene, household and financial management, personal-social skills, and occupational guidance. We also emphasize convenience, offering both in-person and virtual learning opportunities tailored to individual needs.Discover a variety of engaging classes
+                    designed to enhance your skills and
+                    knowledge. Whether you're interested in
+                    online or offline training, we have something
+                    for everyone. Join us now and start your
+                    learning journey with E-Shiksha!.</p>
+            </div>
+        </div>
+    </div>
+    <div class="contact-us">
+        <h2>Contact Us</h2>
+        <p>Connect with Us for Support and Collaboration</p>
+        <form>
+            <label for="first-name">First Name*</label>
+            <input type="text" id="first-name" name="first-name" required>
+
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last-name">
+
+            <label for="email">Email*</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <!-- Footer Section -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="footer-nav">
+            <a href="#">Products</a>
+            <a href="#">Services</a>
+            <a href="#">About</a>
+        </div>
+    </div>
+    <hr>
+    <div class="footer-bottom">
+        <div class="footer-brand">
+            <strong>E-Shiksha</strong>
+            <p>Mathikere,Banglore,India</p>
+        </div>
+        <p class="copyright">Copyright © 2024</p>
+    </div>
+</footer>
+
+
+</body>
+</html>

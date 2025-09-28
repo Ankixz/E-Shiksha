@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-Shiksha</title>
+    <style>
+        .login-button {
+    display: block;
+    background-color: #4e48c6; /* Elegant purple tone */
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: #070292; /* Darker shade of purple */
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #38b2ac, #6c63ff); /* Gradient: teal to purple */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden; /* Prevent scrolling */
+}
+
+.login-container {
+    background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(246, 245, 245, 0.15); /* Softer shadow */
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-container h2 {
+    margin: 0 0 20px;
+    font-size: 2em;
+    color: #6c63ff; /* Matching purple tone */
+    text-align: center;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-container label {
+    font-size: 1em;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.login-container input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    background-color: #f9f9f9; /* Light background for inputs */
+}
+
+.login-container button {
+    background-color: #38b2ac; /* Teal for button */
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-container button:hover {
+    background-color: #2c7a7b; /* Darker teal for hover */
+}
+
+.login-container .register-link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.login-container .register-link a {
+    color: #6c63ff; /* Purple for links */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.login-container .register-link a:hover {
+    color: #4b47d8; /* Darker purple for hover */
+    text-decoration: underline;
+}
+
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Prevent user from accessing the main content until logged in
+            const loginForm = document.querySelector('form');
+
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault(); // Prevent actual form submission
+
+                const email = document.querySelector('#email').value;
+                const password = document.querySelector('#password').value;
+
+                if (email && password) {
+                    alert('Logged in successfully!');
+                    // Redirect to the main page or load content dynamically
+                    window.location.href = 'main.html'; // Change to your main content URL
+                } else {
+                    alert('Please fill in all fields!');
+                }
+            });
+        });
+        
+    </script>
+    <script>
+        function submitLoginForm() {
+            const email = document.querySelector('#email').value;
+            const password = document.querySelector('#password').value;
+    
+            if (email && password) {
+                alert('Logged in successfully!');
+                window.location.href = 'index.html'; // Replace with your redirection link
+            } else {
+                alert('Please fill in all fields!');
+            }
+        }
+    </script>
+    
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login to E-Shiksha</h2>
+        <form action="#" method="POST">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+            <a href="#" class="login-button" onclick="submitLoginForm()">Login</a>
+
+        </form>
+        <div class="register-link">
+            Don't have an account? <a href="#">Register here</a>
+        </div>
+    </div>
+</body>
+</html>
